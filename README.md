@@ -87,9 +87,43 @@ From there, are my initial thoughts...
 
 ### 12/6/26-, Development Work
 
-1. Setup repository for code
+1. Setup repository for code ☑️
+
+    a. Started with...
+
+        .
+        ├── .gitignore
+        ├── images
+        ├── lib.py
+        ├── main.py
+        ├── README.md
+        └── requirements.txt
+
+    b. At Git Hub, created https://github.com/remonhi/Automate-the-Google-Dinosaur-Game-Day-94-
+
+    c. Synced everything up...
+
+        git init
+        git add .
+        git commit -m "Day 94 - Project initialized"
+        git branch -M main
+        git remote add origin git@github.com:remonhi/Automate-the-Google-Dinosaur-Game-Day-94-.git
+        git remote -v
+        ssh -T git@github.com
+        git push -u origin main
 
 2. Locate the dinosaur on screen using image matching (prove the theory)
+    - Did a screenshot of the dinosaur
+    - Updated "test" code
+    - Ran code but got error "could not create image from display" 
+    - Yes, had to enable 'Screen & Audio Recording' for Terminal in system setting
+    - Did some experiments, but not finding dinosauar
+    - Then, went down 2nd rabbit hole... ⬅️
+        - Ask Copilot if how to test if I have dual screens - Just becomes one screen. ✔
+        - Then, run option to resize dynamicially
+
+
+
 
 3. Capture screenshots relative to the dinosaur
 
