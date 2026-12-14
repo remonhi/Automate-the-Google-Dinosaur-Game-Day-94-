@@ -44,65 +44,87 @@ def clear_screen():
 # - Create a Database Layer - N/A
 
 # - Return to APPLICATION LOGIC for the functions that execute the business logic.
+
 print("+------- ------- ------- ------- ------- ------- -------+")
 print("| Day 94 - Automate the Google Dinosaur Game            |")
 print("+------- ------- ------- ------- ------- ------- -------+")
 
 clear_screen()
 
+
+#! Trying to locate the resized image on the screen using pyautogui's locateOnScreen function
+
 base = Image.open("images/dinosaur.png")
 
-# Getting the size of the base image to use for scaling
-print(base.size)
+filename = "images/dinosaur.png"
 
-# Trying different scales to see how well the image detection works at different sizes
-for scale in [0.5, 0.75, 1.0, 1.25, 1.5]:
+location = None
 
-    location = None  # Resetting the location variable for each scale
+print(f"Base image size: {base.size}")
 
-    resized = base.resize(
-        (
-            int(base.width * scale),
-            int(base.height * scale)
+base.show()  # Display the base image for reference
+
+try:
+    location = pyautogui.locateOnScreen(    
+        filename,
+        confidence=0.5,
+        grayscale=True
+        )
+
+    print(                                  # Printing the location of the detected image
+        f"Found Location: {location}"
+    )
+
+except pyautogui.ImageNotFoundException:
+
+    print(                                  # Well, did not find the image on the screen at this scale, so moving on to the next scale.
+        
+        f"NOT FOUND"
+    )
+
+#! If the image was found on the screen, capture the matched area and save it as a new image file.
+
+if location:                                
+
+    matched_area = ImageGrab.grab(
+        bbox=(
+            location.left,
+            location.top,
+            location.left + location.width,
+            location.top + location.height
         )
     )
 
-    # Yes, to see how well the image detection works at different sizes.
-    filename = f"images/dinosaur_{scale}.png"
-    # Hmmm, I wonder if the image detection will work better with a smaller or larger image.
-    resized.save(filename)
+    print("Captured dimensions of matched area: ", matched_area.size)
 
-    try:
-        location = pyautogui.locateOnScreen(    # Trying to locate the resized image on the screen using pyautogui's locateOnScreen function
-            filename,
-            confidence=0.5,
-            grayscale=True
+    matched_area.save(
+        f"images/match.png"
+    )
+
+    matched_area.show()  # Display the matched area for reference
+
+#! Now, empirically determined the crash zone
+
+    crash_left = location.left + location.width - 20 
+    crash_top = location.top
+    crash_width = 110 
+    crash_height = location.height + 10
+
+    crash_zone = ImageGrab.grab(
+        bbox=(
+            crash_left,
+            crash_top,
+            crash_left + crash_width,
+            crash_top + crash_height
         )
+    )
 
-        print(                                  # Printing the location of the detected image
-            f"FOUND | Scale: {scale} | "
-            f"Location: {location}"
-        )
-
-    except pyautogui.ImageNotFoundException:
-
-        print(
-            # Well, did not find the image on the screen at this scale, so moving on to the next scale.
-            f"NOT FOUND | Scale: {scale}"
-        )
+    crash_zone.save(
+        "images/crash_zone.png"
+    )
 
 
-    if location:            # If the image was found on the screen, capture the matched area and save it as a new image file.
+    print("Crash zone saved.")
 
-        matched_area = ImageGrab.grab(
-            bbox=(
-                location.left,
-                location.top,
-                location.left + location.width,
-                location.top + location.height
-            )
-        )
+    crash_zone.show()  # Display the crash zone for reference
 
-        matched_area.save(
-            f"images/match_{scale}.png"
-        )
