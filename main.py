@@ -15,11 +15,11 @@ The script will use the pyautogui library to detect the dinosaur on the screen a
 
 # - Import modules to follow my CONVENTIONS
 
-from PIL import ImageGrab
-# - for GUI automation, including screen detection and simulating key presses
-import pyautogui
+from PIL import ImageGrab           # - for GUI automation, including screen detection and simulating key presses
+import pyautogui                    # - for GUI automation, including screen detection and simulating key presses
 import os                           # - for OS commands to clear the screen
 from PIL import ImageGrab, Image    # - for capturing screenshots of the screen
+import numpy as np                  # - for numerical operations, including pixel analysis of images
 
 
 # - Define "global" variables and functions
@@ -29,6 +29,14 @@ def clear_screen():
         os.system('cls')
     else:  # For macOS and Linux (posix-based systems)
         os.system('clear')
+
+filename = "images/dinosaur.png"
+
+location = None
+
+obstacle_threshold = 5000
+
+pixel_threshold = 100
 
 
 # - Set up APIs - N/A
@@ -51,14 +59,9 @@ print("+------- ------- ------- ------- ------- ------- -------+")
 
 clear_screen()
 
-
 #! Trying to locate the resized image on the screen using pyautogui's locateOnScreen function
 
-base = Image.open("images/dinosaur.png")
-
-filename = "images/dinosaur.png"
-
-location = None
+base = Image.open(filename)
 
 print(f"Base image size: {base.size}")
 
@@ -127,4 +130,20 @@ if location:
     print("Crash zone saved.")
 
     crash_zone.show()  # Display the crash zone for reference
+
+#! bring crash zone into Numpy array for pixel analysis
+
+    crash_zone_array = np.array(crash_zone)                     #? converted crash zone image into an array 
+
+    dark_pixels = np.sum(crash_zone_array < pixel_threshold)    #? counted the number of dark pixels in the crash zone array
+
+    obstacle_detected = dark_pixels > obstacle_threshold        #? if more than threshold, then we caught something 
+
+    print("Crash zone array shape: ", crash_zone_array.shape)   #? some troubleshooting information
+    print("Number of dark pixels in crash zone: ", dark_pixels) #? some troubleshooting information
+    print("Obstacle Detected: ", obstacle_detected)             #? some troubleshooting information
+
+ 
+ 
+
 
