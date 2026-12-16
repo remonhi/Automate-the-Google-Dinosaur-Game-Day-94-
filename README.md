@@ -112,9 +112,9 @@ From there, are my initial thoughts...
         ssh -T git@github.com
         git push -u origin main
 
-2. Locate the dinosaur on screen using image matching (prove the theory)
-    - Did a screenshot of the dinosaur
-    - Updated "test" code
+2. Locate the dinosaur on screen using image matching (prove the theory) ☑️
+    - Did a screenshot of the dinosaur 
+    - Updated "test" code 
     - Ran code but got error "could not create image from display" 
     - Yes, had to enable 'Screen & Audio Recording' for Terminal in system setting
     - Did some experiments, but not finding dinosauar
@@ -122,16 +122,19 @@ From there, are my initial thoughts...
         - Ask Copilot if how to test if I have dual screens - Just becomes one screen. ✔
         - Then, run option to resize dynamicially
 
+3. Capture screenshots relative to the dinosaur - see tag 'day94-prototype' ☑️
 
+4. Define a crash zone relative to the dinosaur - see tag 'day94-crash-zone' ☑️
 
+5. Convert screenshots to NumPy arrays and inspect pixel data - see tag 'day94-dark-zone' ☑️
 
-3. Capture screenshots relative to the dinosaur
+    ...note that some empereical stuides of gray areas...
 
-4. Define a danger zone relative to the dinosaur
+    Empty crash zone       =   696
+    Small cactus           =  8238
+    Large cactus cluster   = 15126
 
-5. Convert screenshots to NumPy arrays and inspect pixel data
-
-6. Detect when an obstacle enters the danger zone
+6. Detect when an obstacle enters the danger zone - see #5 ☑️
 
 7. Launch Chrome and start the game automatically
 

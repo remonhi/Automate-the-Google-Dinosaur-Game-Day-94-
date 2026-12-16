@@ -15,11 +15,16 @@ The script will use the pyautogui library to detect the dinosaur on the screen a
 
 # - Import modules to follow my CONVENTIONS
 
+import webbrowser
+
 from PIL import ImageGrab           # - for GUI automation, including screen detection and simulating key presses
 import pyautogui                    # - for GUI automation, including screen detection and simulating key presses
 import os                           # - for OS commands to clear the screen
 from PIL import ImageGrab, Image    # - for capturing screenshots of the screen
 import numpy as np                  # - for numerical operations, including pixel analysis of images
+import time                         # - for adding delays in the script
+
+
 
 
 # - Define "global" variables and functions
@@ -59,13 +64,33 @@ print("+------- ------- ------- ------- ------- ------- -------+")
 
 clear_screen()
 
+
+#! start browwer to start the T-Rex game
+
+print("Opening browser 🐥")
+
+webbrowser.open(
+    "https://elgoog.im/t-rex/"
+)
+
+time.sleep(5)                                                   #- wait for the browser to open and the game to load
+
+
+pyautogui.click()                                               #- click on the browser window to make sure it's active
+pyautogui.press("space")                                        #- press space to start the game
+
+time.sleep(1)                                                   #- wait for the game to start
+
+print("Game started 🎮")                                          #- just a confirmation message
+
+
 #! Trying to locate the resized image on the screen using pyautogui's locateOnScreen function
 
 base = Image.open(filename)
 
 print(f"Base image size: {base.size}")
 
-base.show()  # Display the base image for reference
+#//base.show()  # Display the base image for reference
 
 try:
     location = pyautogui.locateOnScreen(    
@@ -75,14 +100,14 @@ try:
         )
 
     print(                                  # Printing the location of the detected image
-        f"Found Location: {location}"
+        f"Found Location: {location} 🧭"
     )
 
 except pyautogui.ImageNotFoundException:
 
     print(                                  # Well, did not find the image on the screen at this scale, so moving on to the next scale.
         
-        f"NOT FOUND"
+        f"NOT FOUND 😢"
     )
 
 #! If the image was found on the screen, capture the matched area and save it as a new image file.
@@ -98,13 +123,13 @@ if location:
         )
     )
 
-    print("Captured dimensions of matched area: ", matched_area.size)
+    print("Captured dimensions of matched area: ", matched_area.size, "🏝️")
 
     matched_area.save(
         f"images/match.png"
     )
 
-    matched_area.show()  # Display the matched area for reference
+#//    matched_area.show()  # Display the matched area for reference
 
 #! Now, empirically determined the crash zone
 
@@ -127,9 +152,9 @@ if location:
     )
 
 
-    print("Crash zone saved.")
+    print("Crash zone saved 💥")
 
-    crash_zone.show()  # Display the crash zone for reference
+#//    crash_zone.show()  # Display the crash zone for reference
 
 #! bring crash zone into Numpy array for pixel analysis
 
@@ -139,11 +164,12 @@ if location:
 
     obstacle_detected = dark_pixels > obstacle_threshold        #? if more than threshold, then we caught something 
 
-    print("Crash zone array shape: ", crash_zone_array.shape)   #? some troubleshooting information
-    print("Number of dark pixels in crash zone: ", dark_pixels) #? some troubleshooting information
-    print("Obstacle Detected: ", obstacle_detected)             #? some troubleshooting information
+    print("Crash zone array shape: ", crash_zone_array.shape, "📦")   #? some troubleshooting information
+    print("Number of dark pixels in crash zone: ", dark_pixels, "👾") #? some troubleshooting information
+    print("Obstacle Detected: ", obstacle_detected, "🦖")             #? some troubleshooting information
 
  
- 
+
+
 
 
